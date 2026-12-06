@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.py, docker/shim/gurobipy.py, docker/gurobi_crosscheck.sh
 base_image: python:3.10-slim-bookworm
-gpu_required: no
+gpu_required: "no"
 data: bundled (testcases/ random piles, pre-constructed_testcases/)
 demo: SIPP (ILP + PyBullet DIRECT stability checks) and greedy on 3 pre-constructed and 15 bundled random-pile cases (n=5..40), every plan replayed in an independent validator
 run_command: docker build --progress=plain -t osrr/arc-l__mort:demo . && docker run --rm --name osrr_mort osrr/arc-l__mort:demo
 result: success
-result_detail: default demo PASS in 125 s (15/15 SIPP plans complete and stable, SIPP buffers 110 vs greedy 141); all 85 cases n=5-40: SIPP 84/85 stable plans, mean ILP time 0.02/0.09/0.76/8.1/118 s, greedy/SIPP buffer ratio 1.15/1.43/1.40/1.28/1.21; HiGHS buffer counts identical to real Gurobi 13 on 9 cases; 28/85 SIPP plans pick an object that has another object on top
-fixes: Gurobi (licensed) replaced by an exact open gurobipy shim on HiGHS (scipy.optimize.milp; indicator/AND constraints linearised with bound-derived big-M); new headless runner + independent plan validator (upstream main.py opens a PyBullet GUI); PyBullet clients disconnected between solver runs (the ILP path never disconnects); optional cross-check with PyPI gurobipy>=12 (9.5.x wheels: "License expired 2023-10-25")
+result_detail: "default demo PASS in 125 s (15/15 SIPP plans complete and stable, SIPP buffers 110 vs greedy 141); all 85 cases n=5-40: SIPP 84/85 stable plans, mean ILP time 0.02/0.09/0.76/8.1/118 s, greedy/SIPP buffer ratio 1.15/1.43/1.40/1.28/1.21; HiGHS buffer counts identical to real Gurobi 13 on 9 cases; 28/85 SIPP plans pick an object that has another object on top"
+fixes: "Gurobi (licensed) replaced by an exact open gurobipy shim on HiGHS (scipy.optimize.milp; indicator/AND constraints linearised with bound-derived big-M); new headless runner + independent plan validator (upstream main.py opens a PyBullet GUI); PyBullet clients disconnected between solver runs (the ILP path never disconnects); optional cross-check with PyPI gurobipy>=12 (9.5.x wheels: \"License expired 2023-10-25\")"
 image_size: 605 MB
 build_minutes: 3
 work_minutes: 85
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
