@@ -40,3 +40,10 @@ docker build -t osrr/arc-l__mort:demo .
 docker run --rm --name osrr_mort osrr/arc-l__mort:demo
 docker run --rm osrr/arc-l__mort:demo python /opt/mort/docker/run_demo.py --cases 40_1,40_2 --no-greedy
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/arc-l__mort:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/arc-l__mort:demo osrr/arc-l__mort:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
