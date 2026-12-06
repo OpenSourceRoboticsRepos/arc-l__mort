@@ -90,7 +90,8 @@ SIPP never used more buffers than greedy. 40_2 is the one SIPP failure in my rep
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2023/repos/arc-l__mort
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/arc-l__mort.git
+cd arc-l__mort
 docker build --progress=plain -t osrr/arc-l__mort:demo .
 docker run --rm --name osrr_mort osrr/arc-l__mort:demo                     # default demo, about 2 min
 docker run --rm osrr/arc-l__mort:demo python /opt/mort/docker/run_demo.py --cases 30_1,30_2 [--disjoint] [--no-greedy] [--no-structured]
